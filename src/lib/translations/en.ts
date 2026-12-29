@@ -102,7 +102,7 @@ const en: Translations = {
     paragraph1:
       "It started on one of the first IBM PCs in 1987. I taught myself to program at the age of ten — curious enough that my father soon arranged private lessons — and later studied computer science and programming in high school. By the mid-1990s I was deep in bulletin boards and IRC channels — at seventeen I was running a large, active IRC channel in Perth, Australia — and as the internet began to emerge, I was right at the forefront, building websites by hand in plain HTML. I've kept adapting to the web's ever-changing standards ever since.",
     paragraph2:
-      "Since 1998 I've run several of my own businesses — designing and manufacturing professional PDR tools and accessories for the automotive trade, and selling both digital designs and finished products to customers worldwide. Alongside that I keep building innovative digital applications, web platforms, and software.",
+      "Since 1997 I've run several of my own businesses — designing and manufacturing professional PDR tools and accessories for the automotive trade, and selling both digital designs and finished products to customers worldwide. Alongside that I keep building innovative digital applications, web platforms, and software.",
     paragraph3:
       "Where others see different worlds — engineering, the workshop, the web — I see the same drive: precision, problem-solving, and the pursuit of a flawless finish.",
     coreTechnologies: "Skills & Tools",

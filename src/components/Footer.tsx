@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  // Shows 2027 from now on and the current year after that.
+  const currentYear = Math.max(new Date().getFullYear(), 2027);
   const { t } = useI18n();
 
   const footerLinks = [

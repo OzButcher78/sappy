@@ -102,7 +102,7 @@ const de: Translations = {
     paragraph1:
       "Angefangen hat alles 1987 an einem der ersten IBM-PCs. Mit zehn Jahren brachte ich mir das Programmieren selbst bei — neugierig genug, dass mein Vater mir bald Privatunterricht ermöglichte — und später lernte ich Informatik und Programmieren in der Schule. Mitte der 1990er-Jahre steckte ich tief in Bulletin Boards und IRC-Kanälen — mit siebzehn betreute ich einen grossen, aktiven IRC-Kanal in Perth, Australien — und als das Internet aufkam, war ich von Anfang an vorne mit dabei und baute Websites von Hand in reinem HTML. Mit den sich ständig wandelnden Standards des Webs entwickle ich mich seither weiter.",
     paragraph2:
-      "Seit 1998 führe ich mehrere eigene Unternehmen — ich entwerfe und fertige professionelle PDR-Werkzeuge und Zubehör für die Autobranche und verkaufe sowohl digitale Designs als auch fertige Produkte an Kunden weltweit. Daneben entwickle ich laufend innovative digitale Anwendungen, Webplattformen und Software.",
+      "Seit 1997 führe ich mehrere eigene Unternehmen — ich entwerfe und fertige professionelle PDR-Werkzeuge und Zubehör für die Autobranche und verkaufe sowohl digitale Designs als auch fertige Produkte an Kunden weltweit. Daneben entwickle ich laufend innovative digitale Anwendungen, Webplattformen und Software.",
     paragraph3:
       "Wo andere verschiedene Welten sehen — Technik, Werkstatt, Web — sehe ich denselben Antrieb: Präzision, Problemlösung und das Streben nach einem makellosen Ergebnis.",
     coreTechnologies: "Fähigkeiten & Werkzeuge",

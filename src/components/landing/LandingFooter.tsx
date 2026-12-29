@@ -4,7 +4,7 @@ import { landing } from "@/lib/landing-content";
 export default function LandingFooter() {
   const { footer } = landing;
   // Static year — keeps this a server component with no per-render Date() call.
-  const year = "2026";
+  const year = "2027";
 
   return (
     <footer className="border-t border-[var(--border-color)] px-6 py-12 pb-28 md:px-12 md:pb-12">
