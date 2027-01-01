@@ -113,15 +113,15 @@ export const landing: LandingContent = {
   meta: {
     title: "Neue Website für Ihren Autobetrieb — in rund 3 Wochen online | Sappy",
     description:
-      "Moderne, schnelle Websites für die Autobranche — Garagen, Mechaniker, Tuning, Folierung, Detailing, Scheibentönung und mehr. Von einem Entwickler, der die Branche selbst kennt. Kostenloses 15-Minuten-Gespräch anfragen.",
+      "Moderne, schnelle Websites für die Autobranche — Garagen, Mechaniker, Tuning, Folierung, Detailing, Scheibentönung und mehr. Von einem Entwickler, der die Branche selbst kennt. Jetzt unverbindlich anfragen.",
   },
   nav: {
-    cta: "Gespräch anfragen",
+    cta: "Jetzt anfragen",
   },
   hero: {
     h1: "Eine neue Website, die Ihrem Betrieb mehr Kunden bringt.",
     sub: "Moderne, schnelle Websites für die Autobranche — von Garagen, Mechanikern und Karosseriebetrieben über Tuning, Folierung und Scheibentönung bis zu Detailing- und Dellenprofis. In rund 3 Wochen online, von jemandem, der Ihre Branche selbst kennt.",
-    cta: "Kostenloses 15-Minuten-Gespräch anfragen",
+    cta: "Unverbindlich anfragen",
     trust: [
       "Fixpreis ohne Überraschungen",
       "Schweizer Qualität",
@@ -164,8 +164,8 @@ export const landing: LandingContent = {
     steps: [
       {
         number: "01",
-        title: "Kostenloses Gespräch",
-        body: "In 15 Minuten klären wir unverbindlich, was Ihre Website können muss — und ob ich der Richtige dafür bin.",
+        title: "Unverbindliche Anfrage",
+        body: "Sie senden mir Ihre Kontaktdaten. Ich melde mich bei Ihnen, und wir klären, was Ihre Website können muss — und ob ich der Richtige dafür bin.",
       },
       {
         number: "02",
@@ -181,9 +181,9 @@ export const landing: LandingContent = {
   },
   pricing: {
     heading: "Faire Preise, klar kommuniziert",
-    body: "Keine versteckten Kosten, kein Abo-Dschungel. Die Preise sind Richtwerte — Ihren verbindlichen Fixpreis erhalten Sie nach dem kostenlosen Erstgespräch.",
+    body: "Keine versteckten Kosten, kein Abo-Dschungel. Die Preise sind Richtwerte — Ihren verbindlichen Fixpreis erhalten Sie, sobald klar ist, was Ihre Website können muss.",
     note: "Alle Preise sind Richtwerte in CHF, exkl. MWST. Domain, Hosting und E-Mail auf Wunsch inklusive.",
-    cta: "Kostenloses Gespräch anfragen",
+    cta: "Unverbindlich anfragen",
     tiers: [
       {
         name: "1-Seiten-Website",
@@ -232,7 +232,7 @@ export const landing: LandingContent = {
     items: [
       {
         q: "Was kostet eine neue Website?",
-        a: "Eine elegante 1-Seiten-Website startet bei CHF 2'000, kleine mehrseitige Websites ab CHF 3'000. Grosse Websites mit Shop, Zahlungen und Mehrsprachigkeit beginnen bei CHF 5'000. Ihren verbindlichen Fixpreis erhalten Sie unverbindlich im kostenlosen Erstgespräch.",
+        a: "Eine elegante 1-Seiten-Website startet bei CHF 2'000, kleine mehrseitige Websites ab CHF 3'000. Grosse Websites mit Shop, Zahlungen und Mehrsprachigkeit beginnen bei CHF 5'000. Ihren Fixpreis erhalten Sie kostenlos und unverbindlich, sobald klar ist, was Ihre Website können muss.",
       },
       {
         q: "Wie lange dauert es, bis meine Website online ist?",
@@ -240,7 +240,7 @@ export const landing: LandingContent = {
       },
       {
         q: "Ich habe schon eine Website — lohnt sich das trotzdem?",
-        a: "Gerade dann. Oft genügt eine moderne Überarbeitung, damit Ihre Seite schneller lädt, auf dem Handy funktioniert und mehr Anfragen bringt. Im Gespräch sage ich Ihnen ehrlich, ob sich ein Neubau überhaupt lohnt.",
+        a: "Gerade dann. Oft genügt eine moderne Überarbeitung, damit Ihre Seite schneller lädt, auf dem Handy funktioniert und mehr Anfragen bringt. Ich sage Ihnen ehrlich, ob sich ein Neubau überhaupt lohnt.",
       },
       {
         q: "Kümmern Sie sich auch um Domain und Hosting?",
@@ -254,7 +254,7 @@ export const landing: LandingContent = {
   },
   finalCta: {
     heading: "Bereit für eine Website, die Kunden bringt?",
-    sub: "Fordern Sie jetzt Ihr kostenloses 15-Minuten-Gespräch an. Ich melde mich innert 24 Stunden bei Ihnen — unverbindlich.",
+    sub: "Senden Sie mir jetzt Ihre Anfrage. Ich melde mich innert 24 Stunden bei Ihnen — unverbindlich.",
   },
   form: {
     name: "Name",
@@ -264,8 +264,8 @@ export const landing: LandingContent = {
     website: "Aktuelle Website (optional)",
     websitePlaceholder: "z. B. ihr-betrieb.ch",
     phone: "Telefon (optional)",
-    phonePlaceholder: "Für den Rückruf zum Gespräch",
-    submit: "Kostenloses Gespräch anfragen",
+    phonePlaceholder: "z. B. 079 123 45 67",
+    submit: "Anfrage senden",
     submitting: "Wird gesendet …",
     successTitle: "Vielen Dank!",
     successBody:
@@ -278,7 +278,7 @@ export const landing: LandingContent = {
     directLabel: "Lieber direkt schreiben?",
   },
   mobileBar: {
-    cta: "Kostenloses Gespräch",
+    cta: "Unverbindlich anfragen",
   },
   footer: {
     tagline: "Websites für die Autobranche — gebaut in der Schweiz.",

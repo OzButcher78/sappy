@@ -105,8 +105,9 @@ export default function Services() {
 
         <div className="services-hr line-shimmer line-shimmer-delay-1 my-12 h-px w-full origin-left bg-[var(--border-color)]" />
 
-        {/* Services grid */}
-        <div className="grid gap-6 md:grid-cols-2">
+        {/* Services grid. Two columns only from lg: at 768px a column leaves
+            the longer descriptions about 240px wide. */}
+        <div className="grid gap-6 lg:grid-cols-2">
           {t.services.items.map((service) => (
             <div
               key={service.number}
@@ -123,8 +124,9 @@ export default function Services() {
                 {service.title}
               </h3>
 
-              {/* Description */}
-              <p className="mt-3 text-[var(--muted)] leading-relaxed">
+              {/* Description. pre-line: a blank line in the text starts a
+                  new paragraph (card 01 describes two services). */}
+              <p className="mt-3 whitespace-pre-line text-[var(--muted)] leading-relaxed">
                 {service.description}
               </p>
 

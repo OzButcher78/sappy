@@ -107,8 +107,7 @@ export async function POST(req: Request) {
       <div style="font-family:system-ui,sans-serif;font-size:15px;color:#111;line-height:1.6">
         <p>Hallo ${esc(name)},</p>
         <p>vielen Dank für Ihre Anfrage! Ich habe sie erhalten und melde mich
-        innert 24 Stunden bei Ihnen, um Ihr kostenloses 15-Minuten-Gespräch
-        zu vereinbaren.</p>
+        innert 24 Stunden bei Ihnen.</p>
         <p>Bis dahin freundliche Grüsse<br/>Dieter Balmer — Sappy</p>
         <p style="color:#888;font-size:13px">sappy.ch</p>
       </div>`;

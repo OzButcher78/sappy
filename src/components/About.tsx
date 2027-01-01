@@ -126,13 +126,15 @@ export default function About() {
         <div className="about-hr line-shimmer line-shimmer-delay-2 my-12 h-px w-full origin-left bg-[var(--border-color)]" />
 
         <div className="grid gap-16 lg:grid-cols-5">
-          {/* Image column */}
-          <div className="about-image opacity-0 lg:col-span-2 lg:self-stretch">
+          {/* Image column. The card keeps its own size and stays in view
+              while the longer text column scrolls past; stretched to the
+              height of the text it was a tall, mostly empty box. */}
+          <div className="about-image opacity-0 lg:sticky lg:top-28 lg:col-span-2 lg:self-start">
             <div
               onMouseMove={handleMouseMove}
-              className="service-card-glow relative overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] transition-all duration-500 hover:border-[var(--accent)]/30 h-full"
+              className="service-card-glow relative overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--surface)] transition-all duration-500 hover:border-[var(--accent)]/30"
             >
-              <div className="relative z-[1] aspect-square lg:aspect-auto lg:h-full bg-transparent flex items-center justify-center">
+              <div className="relative z-[1] aspect-square bg-transparent flex items-center justify-center">
                 <div className="relative flex items-center justify-center">
                   {/* Pulsing glow layers — same style as hero */}
                   <div className="absolute inset-0 -m-6 animate-logo-glow rounded-full bg-[var(--accent)] opacity-[0.08] blur-[30px]" />
@@ -148,8 +150,10 @@ export default function About() {
                 </div>
               </div>
 
-              {/* Quote at bottom */}
-              <div className="absolute bottom-0 left-0 right-0 px-6 pb-5">
+              {/* Quote under the logo. In normal flow: .service-card-glow
+                  forces position: relative on its children, so an absolutely
+                  placed quote ended up below the card's clipped edge. */}
+              <div className="px-6 pb-5">
                 <p className="text-center text-sm italic text-[var(--muted)]">
                   &ldquo;{t.about.quote}&rdquo;
                 </p>
@@ -171,6 +175,10 @@ export default function About() {
               {t.about.paragraph2}
             </p>
 
+            <p className="mt-4 text-lg leading-relaxed text-[var(--muted)]">
+              {t.about.paragraphHardware}
+            </p>
+
             <p className="mt-6 text-lg leading-relaxed text-[var(--foreground)]">
               {t.about.paragraph3}
             </p>
@@ -181,41 +189,7 @@ export default function About() {
                 {t.about.coreTechnologies}
               </span>
               <div className="mt-4 flex flex-wrap gap-3">
-                {[
-                  "HTML",
-                  "CSS",
-                  "JavaScript",
-                  "PHP",
-                  "Python",
-                  "SQL",
-                  "BASIC",
-                  "Pascal",
-                  "React",
-                  "Next.js",
-                  "Node.js",
-                  "jQuery",
-                  "Bootstrap",
-                  "Tailwind CSS",
-                  "WordPress",
-                  "Drupal",
-                  "Joomla",
-                  "CMS",
-                  "Dreamweaver",
-                  "Flash",
-                  "GitHub",
-                  "Vercel",
-                  "Microsoft",
-                  "Excel",
-                  "Networking",
-                  "OpenAI",
-                  "Anthropic",
-                  "AI Integration",
-                  "Adobe Photoshop",
-                  "Adobe ImageReady",
-                  "CAD",
-                  "Autodesk Fusion",
-                  "Blender",
-                ].map((tech) => (
+                {t.about.skills.map((tech) => (
                   <span
                     key={tech}
                     className="rounded-full border border-[var(--border-color)] bg-[var(--surface)] px-4 py-2 text-sm text-[var(--foreground)]"
@@ -226,10 +200,13 @@ export default function About() {
               </div>
             </div>
 
-            {/* Stats */}
-            <div className="mt-12 grid grid-cols-3 gap-4 sm:gap-6">
-              {t.about.stats.map((stat) => (
-                <div key={stat.label} className="stat-item opacity-0">
+            {/* Stats. Index keys: the labels are translated, and a key that
+                changes with the language would remount these elements in
+                their hidden start state, after the reveal has already run.
+                Four across only where a cell is wide enough for "100k+". */}
+            <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 sm:gap-x-6 lg:grid-cols-2 xl:grid-cols-4">
+              {t.about.stats.map((stat, i) => (
+                <div key={i} className="stat-item opacity-0">
                   <div className="font-[family-name:var(--font-clash)] text-3xl font-bold text-[var(--accent)] sm:text-4xl">
                     {stat.value}
                   </div>

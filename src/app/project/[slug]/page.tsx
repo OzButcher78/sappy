@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import Link from "next/link";
 import { getProjectBySlug, projects } from "@/lib/projects";
+import ImageSlider from "@/components/ImageSlider";
 import { I18nProvider, useI18n } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,7 +27,16 @@ function ProjectPageContent() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const project = getProjectBySlug(slug as string);
-  const screenshots = project?.screenshots ?? [];
+  // The lightbox shows the screenshots, or the slider's pictures if the
+  // project has a slider instead of a gallery.
+  const slides = project?.screenshots ? undefined : project?.slides;
+  const screenshots =
+    project?.screenshots ?? slides?.map((slide) => slide.src) ?? [];
+  const lightboxAlt = (i: number) => {
+    const slide = slides?.[i];
+    if (slide) return locale === "de" && slide.altDe ? slide.altDe : slide.alt;
+    return `${project?.title} screenshot ${i + 1}`;
+  };
 
   // Find next project for navigation
   const currentIndex = projects.findIndex((p) => p.slug === slug);
@@ -112,6 +122,22 @@ function ProjectPageContent() {
         );
       }
 
+      // Further lists (technical details, technologies)
+      containerRef.current
+        ?.querySelectorAll(".project-section")
+        .forEach((sectionEl) => {
+          gsap.fromTo(
+            sectionEl,
+            { y: 40, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              scrollTrigger: { trigger: sectionEl, start: "top 88%" },
+            }
+          );
+        });
+
       // CTA button
       const cta = containerRef.current?.querySelector(".project-cta");
       if (cta) {
@@ -154,7 +180,9 @@ function ProjectPageContent() {
           y: 0,
           opacity: 1,
           duration: 0.8,
-          scrollTrigger: { trigger: ".next-project", start: "top 85%" },
+          // Little page follows this block, so a later start is out of reach
+          // on tall screens and it would stay hidden.
+          scrollTrigger: { trigger: ".next-project", start: "top bottom" },
         }
       );
     }, containerRef);
@@ -206,6 +234,11 @@ function ProjectPageContent() {
           alt={project.title}
           fill
           className="project-hero-image object-cover object-left-top opacity-0"
+          style={
+            project.imagePosition
+              ? { objectPosition: project.imagePosition }
+              : undefined
+          }
           priority
           sizes="100vw"
         />
@@ -283,6 +316,32 @@ function ProjectPageContent() {
           </p>
         </div>
 
+        {/* The same view under different conditions */}
+        {project.slides && project.slides.length > 0 && (
+          <div className="mt-12">
+            <ImageSlider
+              images={project.slides.map((slide) => ({
+                src: slide.src,
+                label:
+                  locale === "de" && slide.labelDe ? slide.labelDe : slide.label,
+                alt: locale === "de" && slide.altDe ? slide.altDe : slide.alt,
+                width: slide.width,
+                height: slide.height,
+              }))}
+              sizes="(max-width: 900px) 100vw, 804px"
+              text={{
+                name: `${project.title}: ${t.projectDetail.screenshots}`,
+                views: t.projectDetail.slideViews,
+                pause: t.projectDetail.pauseSlides,
+                play: t.projectDetail.playSlides,
+                expand: t.projectDetail.expand,
+              }}
+              // Only when the lightbox is showing these pictures.
+              onExpand={slides ? setLightboxIndex : undefined}
+            />
+          </div>
+        )}
+
         {/* Key features */}
         {(() => {
           const features =
@@ -290,9 +349,9 @@ function ProjectPageContent() {
           if (!features || features.length === 0) return null;
           return (
             <div className="project-features mt-12 opacity-0">
-              <span className="text-xs tracking-[0.3em] uppercase text-[var(--accent)]">
+              <h2 className="text-xs tracking-[0.3em] uppercase text-[var(--accent)]">
                 {t.projectDetail.keyFeatures}
-              </span>
+              </h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {features.map((f) => (
                   <li
@@ -368,6 +427,90 @@ function ProjectPageContent() {
           </div>
         )}
 
+        {/* Further lists: technical details side by side, then name chips */}
+        {(() => {
+          const sections = (project.sections ?? []).map((section) => ({
+            title:
+              locale === "de" && section.titleDe ? section.titleDe : section.title,
+            items:
+              locale === "de" && section.itemsDe ? section.itemsDe : section.items,
+            chips: section.style === "chips",
+          }));
+          const lists = sections.filter((section) => !section.chips);
+          const chipSets = sections.filter((section) => section.chips);
+          if (sections.length === 0) return null;
+          // Keyed by position, not by text: a change of language must keep
+          // the elements, or the reveal below would never run on the new ones.
+          return (
+            <>
+              {lists.length > 0 && (
+                <div
+                  className={`mt-20 grid gap-x-12 gap-y-14 ${
+                    lists.length > 1 ? "md:grid-cols-2" : ""
+                  }`}
+                >
+                  {lists.map((section, s) => (
+                    <section
+                      key={s}
+                      aria-labelledby={`project-list-${s}`}
+                      className="project-section opacity-0"
+                    >
+                      <h2
+                        id={`project-list-${s}`}
+                        className="text-xs tracking-[0.3em] uppercase text-[var(--accent)]"
+                      >
+                        {section.title}
+                      </h2>
+                      <ul
+                        role="list"
+                        className="mt-5 divide-y divide-[var(--border-color)] border-t border-[var(--border-color)]"
+                      >
+                        {section.items.map((item, i) => (
+                          <li key={i} className="flex items-baseline gap-4 py-3.5">
+                            <span
+                              aria-hidden="true"
+                              className="w-5 shrink-0 font-mono text-[11px] tabular-nums text-[var(--accent)]/70"
+                            >
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <span className="leading-snug text-[var(--foreground)]/80">
+                              {item}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              )}
+              {chipSets.map((section, s) => (
+                <section
+                  key={s}
+                  aria-labelledby={`project-chips-${s}`}
+                  className="project-section mt-14 opacity-0"
+                >
+                  <h2
+                    id={`project-chips-${s}`}
+                    className="text-xs tracking-[0.3em] uppercase text-[var(--accent)]"
+                  >
+                    {section.title}
+                  </h2>
+                  <ul role="list" className="mt-5 flex flex-wrap gap-2.5">
+                    {section.items.map((item, i) => (
+                      <li
+                        key={i}
+                        className="rounded-full border border-[var(--border-color)] bg-[var(--surface)] px-4 py-2 font-mono text-xs tracking-wide text-[var(--foreground)]"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </>
+          );
+        })()}
+
         {/* Screenshots gallery */}
         {project.screenshots && project.screenshots.length > 0 && (
           <div className="project-screenshots mt-24">
@@ -411,9 +554,9 @@ function ProjectPageContent() {
             href={`/project/${nextProject.slug}`}
             className="group mt-4 flex items-center justify-between"
           >
-            <h3 className="font-[family-name:var(--font-clash)] text-3xl font-bold tracking-tight transition-colors group-hover:text-[var(--accent)] sm:text-4xl">
+            <h2 className="font-[family-name:var(--font-clash)] text-3xl font-bold tracking-tight transition-colors group-hover:text-[var(--accent)] sm:text-4xl">
               {nextProject.title}
-            </h3>
+            </h2>
             <svg
               width="32"
               height="32"
@@ -521,7 +664,7 @@ function ProjectPageContent() {
             <Image
               key={screenshots[lightboxIndex]}
               src={screenshots[lightboxIndex]}
-              alt={`${project.title} screenshot ${lightboxIndex + 1}`}
+              alt={lightboxAlt(lightboxIndex)}
               width={1920}
               height={1280}
               className="max-h-full max-w-full object-contain"

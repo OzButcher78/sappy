@@ -12,6 +12,7 @@ export default function Footer() {
   const footerLinks = [
     { label: t.nav.work, id: "work" },
     { label: t.nav.services, id: "services" },
+    { label: t.nav.ai, id: "ai" },
     { label: t.nav.about, id: "about" },
     { label: t.nav.contact, id: "contact" },
   ];

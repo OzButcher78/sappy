@@ -18,6 +18,12 @@ const FeaturedProjects = dynamic(
 const Services = dynamic(() => import("@/components/Services"), {
   ssr: false,
 });
+const ModelStats = dynamic(() => import("@/components/ModelStats"), {
+  ssr: false,
+});
+const AiPractice = dynamic(() => import("@/components/AiPractice"), {
+  ssr: false,
+});
 const About = dynamic(() => import("@/components/About"), { ssr: false });
 const Contact = dynamic(() => import("@/components/Contact"), { ssr: false });
 const Footer = dynamic(() => import("@/components/Footer"), { ssr: false });
@@ -32,6 +38,8 @@ export default function Home() {
           <Hero />
           <FeaturedProjects />
           <Services />
+          <ModelStats />
+          <AiPractice />
           <About />
           <Contact />
         </main>

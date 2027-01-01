@@ -1,3 +1,25 @@
+export interface ProjectSlide {
+  src: string;
+  /** Name of the view, shown as its tab. */
+  label: string;
+  labelDe?: string;
+  alt: string;
+  altDe?: string;
+  /** Pixel size of the file. The first slide sets the shape of the frame. */
+  width: number;
+  height: number;
+}
+
+/** A further list on the detail page, below the key features. */
+export interface ProjectSection {
+  title: string;
+  titleDe?: string;
+  items: string[];
+  itemsDe?: string[];
+  /** "list" (default) for sentences, "chips" for short names such as technologies. */
+  style?: "list" | "chips";
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -8,8 +30,14 @@ export interface Project {
   /** Concrete capabilities / what was built — rendered as a bulleted highlight list on the detail page. */
   features?: string[];
   featuresDe?: string[];
+  /** Further lists (technical details, technologies …), shown after the key features. */
+  sections?: ProjectSection[];
   image: string;
+  /** CSS object-position for the wide crop of `image` at the top of the detail page (default: left top). */
+  imagePosition?: string;
   screenshots?: string[];
+  /** The same view under different conditions, shown as a slider on the detail page. */
+  slides?: ProjectSlide[];
   tags: string[];
   tagsDe?: string[];
   year: string;
@@ -79,6 +107,146 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    // Sources: the owner's own texts of 1 January 2027. Title, first three
+    // sentences of the description, the link and the three lists are his
+    // wording (German by me); the fourth and fifth sentences come from his
+    // first brief (model name, how it began, what it shows estate agents).
+    // The vertex and sample figures are his. At his request the words "game"
+    // and "shooter" are not used and no real photographs are mentioned.
+    slug: "royal-garden-resort",
+    title: "Royal Garden Resort",
+    subtitle: "Interactive 3D Experience",
+    subtitleDe: "Interaktives 3D-Erlebnis",
+    description:
+      "An AI-assisted, real-time recreation of our former home in Hua Hin, Thailand. Built from photographic references using Three.js, WebGL, Blender and custom physics, the experience features interactive interiors, tropical wildlife, dynamic weather, swimming and driveable vehicles. More than 3.2 million illuminated vertices bring the environment to life directly inside the browser. The project began as a test of how far the AI model GPT 6.3 Astra Ultra could go. For estate agents it shows what AI makes possible today: a virtual walk-through that lets a buyer explore a property before visiting it.",
+    descriptionDe:
+      "Eine KI-gestützte Echtzeit-Nachbildung unseres früheren Zuhauses in Hua Hin, Thailand. Sie wurde anhand von Fotos mit Three.js, WebGL, Blender und eigener Physiksimulation gebaut und bietet interaktive Innenräume, eine tropische Tierwelt, wechselndes Wetter, Schwimmen und Fahrzeuge zum Selberfahren. Mehr als 3,2 Millionen beleuchtete Eckpunkte (Vertices) erwecken die Umgebung direkt im Browser zum Leben. Begonnen hat das Projekt als Test, wo die Grenzen des KI-Modells GPT 6.3 Astra Ultra liegen. Für Immobilienfirmen zeigt es, was mit KI heute möglich ist: ein virtueller Rundgang, bei dem Interessenten ein Objekt erkunden, bevor sie es besichtigen.",
+    features: [
+      "Fully explorable, multi-storey villa with furnished interiors",
+      "Interactive doors, windows, lighting, ceiling fans and air conditioning",
+      "Swimming pool with underwater exploration, reflections and water physics",
+      "Tropical gardens, koi ponds and animated wildlife",
+      "Dynamic daylight, sunset, night, rain and thunderstorms",
+      "Driveable electric tuk-tuk, motor scooters and a diesel Range Rover",
+      "Interactive convenience store with stocked shelves and virtual purchases",
+      "Spatial environmental audio responding to the visitor's surroundings",
+      "Desktop and mobile controls",
+    ],
+    featuresDe: [
+      "Vollständig begehbare, mehrstöckige Villa mit möblierten Innenräumen",
+      "Interaktive Türen, Fenster, Beleuchtung, Deckenventilatoren und Klimaanlage",
+      "Swimmingpool mit Unterwasser-Erkundung, Spiegelungen und Wasserphysik",
+      "Tropische Gärten, Koi-Teiche und animierte Tierwelt",
+      "Tageslicht, Sonnenuntergang, Nacht, Regen und Gewitter im Wechsel",
+      "Zum Selberfahren: Elektro-Tuk-Tuk, Motorroller und ein Diesel-Range-Rover",
+      "Interaktiver Minimarkt mit gefüllten Regalen und virtuellen Einkäufen",
+      "Räumliche Geräuschkulisse, die auf die Umgebung des Besuchers reagiert",
+      "Steuerung für Desktop und Mobilgeräte",
+    ],
+    sections: [
+      {
+        title: "Technical features",
+        titleDe: "Technik",
+        items: [
+          "Approximately 3.24 million vertices with precomputed lighting",
+          "Custom ray-traced lighting calculations using 88 samples per vertex",
+          "Dynamic water reflections and surface distortion",
+          "Procedural weathering, vegetation and material variation",
+          "Adaptive graphics quality based on measured device performance",
+          "Progressive texture loading and distance-based detail management",
+          "Custom collision detection, gravity, buoyancy and vehicle dynamics",
+        ],
+        itemsDe: [
+          "Rund 3,24 Millionen Vertices mit vorberechneter Beleuchtung",
+          "Eigene Raytracing-Lichtberechnung mit 88 Samples pro Vertex",
+          "Dynamische Wasserspiegelungen und Verzerrung der Wasseroberfläche",
+          "Prozedurale Verwitterung, Vegetation und Materialvariation",
+          "Grafikqualität passt sich der gemessenen Geräteleistung an",
+          "Schrittweises Laden der Texturen und entfernungsabhängige Detailstufen",
+          "Eigene Kollisionserkennung, Schwerkraft, Auftrieb und Fahrzeugdynamik",
+        ],
+      },
+      {
+        title: "AI assisted with",
+        titleDe: "Wobei KI geholfen hat",
+        items: [
+          "Architectural reconstruction from photographic references",
+          "Procedural 3D modelling and geometry generation",
+          "Blender Python scripting",
+          "JavaScript application development",
+          "Shader programming and lighting simulation",
+          "Physics and collision detection",
+          "Animal behaviour and animation",
+          "Performance profiling and optimisation",
+          "Debugging, automated testing and deployment",
+        ],
+        itemsDe: [
+          "Rekonstruktion der Architektur anhand von Fotos",
+          "Prozedurale 3D-Modellierung und Erzeugung der Geometrie",
+          "Python-Skripte für Blender",
+          "Entwicklung der JavaScript-Anwendung",
+          "Shader-Programmierung und Lichtsimulation",
+          "Physik und Kollisionserkennung",
+          "Verhalten und Animation der Tiere",
+          "Leistungsanalyse und Optimierung",
+          "Fehlersuche, automatisierte Tests und Bereitstellung",
+        ],
+      },
+      {
+        title: "Technologies",
+        titleDe: "Technologien",
+        style: "chips",
+        items: [
+          "Three.js",
+          "WebGL 2",
+          "JavaScript",
+          "Blender",
+          "Python",
+          "C++",
+          "GLSL",
+          "OpenAI Codex",
+        ],
+      },
+    ],
+    image: "/images/huahin3d/day.jpg",
+    imagePosition: "center 70%",
+    slides: [
+      {
+        src: "/images/huahin3d/day.jpg",
+        width: 1125,
+        height: 894,
+        label: "Day",
+        labelDe: "Tag",
+        alt: "Pool courtyard of the 3D villa in daylight",
+        altDe: "Pool-Innenhof der 3D-Villa bei Tageslicht",
+      },
+      {
+        src: "/images/huahin3d/rain.jpg",
+        width: 1126,
+        height: 893,
+        label: "Rain",
+        labelDe: "Regen",
+        alt: "The same courtyard in the rain, with a cat walking past the pool",
+        altDe: "Derselbe Innenhof bei Regen, eine Katze läuft am Pool vorbei",
+      },
+      {
+        src: "/images/huahin3d/night.jpg",
+        width: 1126,
+        height: 893,
+        label: "Night",
+        labelDe: "Nacht",
+        alt: "The same courtyard at night with the pool lit green",
+        altDe: "Derselbe Innenhof bei Nacht mit grün beleuchtetem Pool",
+      },
+    ],
+    tags: ["AI", "3D", "Real Estate", "Browser"],
+    tagsDe: ["KI", "3D", "Immobilien", "Browser"],
+    year: "2026",
+    url: "https://royal-garden-resort.ablemyrrh6.chatgpt.site/",
+    category: "app",
+    featured: true,
+  },
+  {
     slug: "iasre-japan",
     title: "IASRE Japan",
     subtitle: "Japanese PDR Expo",
@@ -142,7 +310,7 @@ export const projects: Project[] = [
     tags: ["Web Design", "Digital Product", "Multi-Language"],
     tagsDe: ["Webdesign", "Digitales Produkt", "Mehrsprachig"],
     year: "2026",
-    url: "https://www.pdrkalk.com",
+    url: "https://pdrkalk.ch",
     category: "web",
     featured: true,
   },
@@ -331,32 +499,32 @@ export const projects: Project[] = [
     subtitle: "Damage Assessment & Invoicing Software",
     subtitleDe: "Schadenskalkulation & Rechnungssoftware",
     description:
-      "PDR Kalk turns hail and parking-damage jobs into finished invoices in minutes — not hours. A fully offline desktop app built around Swiss insurance matrices, so PDR technicians spend time on cars, not paperwork.",
+      "PDR Kalk turns hail and parking-damage jobs into finished invoices in minutes — not hours. A fully offline Windows and Android app built around Swiss insurance matrices, so PDR technicians spend time on cars, not paperwork.",
     descriptionDe:
-      "PDR Kalk verwandelt Hagel- und Parkschäden in wenigen Minuten in fertige Rechnungen. Die vollständig offline nutzbare Desktop-App basiert auf Schweizer Versicherungsmatrizen — damit Techniker Zeit am Auto statt am Schreibtisch verbringen.",
+      "PDR Kalk verwandelt Hagel- und Parkschäden in wenigen Minuten in fertige Rechnungen. Die vollständig offline nutzbare App für Windows und Android basiert auf Schweizer Versicherungsmatrizen — damit Techniker Zeit am Auto statt am Schreibtisch verbringen.",
     features: [
       "Swiss insurance matrix calculations",
       "Batch invoicing",
       "Photo integration in PDF reports",
       "Address-book management",
-      "Multi-language (DE/FR/IT/EN)",
+      "7 languages (DE/FR/IT/EN/NL/PT/ES)",
       "Fully offline — no subscription",
-      "Saves 30–60 min per job",
+      "Saves an estimated 30–60 min per job",
     ],
     featuresDe: [
       "Schweizer Versicherungsmatrizen live",
       "Sammelrechnungen auf Knopfdruck",
       "Fotos direkt in PDF-Berichte",
       "Adressbuchverwaltung integriert",
-      "Mehrsprachig (DE/FR/IT/EN)",
+      "7 Sprachen (DE/FR/IT/EN/NL/PT/ES)",
       "Vollständig offline — kein Abo",
-      "30–60 Min. Ersparnis pro Auftrag",
+      "Geschätzte Zeitersparnis: 30–60 Min. pro Auftrag",
     ],
     image: "/images/pdrkalkapp.jpg",
-    tags: ["Desktop App", "PDR", "Invoicing", "Swiss Insurance"],
-    tagsDe: ["Desktop-App", "PDR", "Rechnungsstellung", "Schweizer Versicherung"],
+    tags: ["Windows + Android", "PDR", "Invoicing", "Swiss Insurance"],
+    tagsDe: ["Windows + Android", "PDR", "Rechnungsstellung", "Schweizer Versicherung"],
     year: "2026",
-    url: "https://www.pdrkalk.com",
+    url: "https://pdrkalk.ch",
     category: "app",
     featured: false,
   },

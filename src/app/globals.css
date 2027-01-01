@@ -407,6 +407,62 @@ body {
   z-index: 1;
 }
 
+/* Rolling figures in the 3D models banner */
+
+/* The window of one digit wheel: digits fade as they roll in and out. */
+.roll-window {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+}
+
+/* The big figure carries fine horizontal ridges, like the layers of a 3D
+   print. Each layer is lit from above and shaded towards its lower edge.
+   Only where text can be clipped to a background; elsewhere, in forced
+   colours and on paper (backgrounds are not printed) the digits stay solid. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .print-layers {
+    --layer: clamp(3px, 0.036em, 7px);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      #fbf9f3 0,
+      var(--foreground) calc(var(--layer) * 0.55),
+      #a9a7a3 var(--layer)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .print-layers {
+      background-image: none;
+      -webkit-text-fill-color: currentColor;
+      color: CanvasText;
+    }
+  }
+
+  @media print {
+    .print-layers {
+      background-image: none;
+      -webkit-text-fill-color: currentColor;
+      color: inherit;
+    }
+  }
+}
+
 /* ============================================
    /auto landing page
    ============================================ */

@@ -4,14 +4,9 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useI18n } from "@/lib/i18n";
+import { openMail } from "@/lib/mail";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const openMail = () => {
-  const u = "dieterbalmer";
-  const d = "gmail.com";
-  window.location.href = `mailto:${u}@${d}`;
-};
 
 export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -109,7 +104,7 @@ export default function Contact() {
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <button
-              onClick={openMail}
+              onClick={() => openMail()}
               className="magnetic-btn group relative overflow-hidden rounded-full bg-[var(--accent)] px-8 py-4 text-sm font-medium tracking-widest uppercase text-white transition-all hover:shadow-[0_0_40px_rgba(59,159,216,0.3)] sm:px-10 sm:py-5"
             >
               <span className="relative z-10">{t.contact.startConversation}</span>
@@ -117,7 +112,7 @@ export default function Contact() {
             </button>
 
             <button
-              onClick={openMail}
+              onClick={() => openMail()}
               className="magnetic-btn flex items-center justify-center gap-2 rounded-full border border-[var(--border-color)] px-8 py-4 text-sm tracking-widest uppercase text-[var(--foreground)] transition-all hover:border-[var(--accent)] hover:text-[var(--accent)] sm:px-10 sm:py-5"
             >
               {t.contact.sayHello}
@@ -149,7 +144,7 @@ export default function Contact() {
               {t.contact.email}
             </span>
             <button
-              onClick={openMail}
+              onClick={() => openMail()}
               className="mt-2 block text-[var(--foreground)] transition-colors hover:text-[var(--accent)]"
             >
               {t.contact.getInTouchArrow} &rarr;

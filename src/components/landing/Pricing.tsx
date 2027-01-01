@@ -64,8 +64,8 @@ export default function Pricing() {
               <CtaLink
                 className={
                   tier.highlight
-                    ? "magnetic-btn group relative mt-8 inline-flex items-center justify-center overflow-hidden rounded-full bg-[var(--accent)] px-6 py-3.5 text-sm font-medium uppercase tracking-widest text-white transition-all hover:shadow-[0_0_40px_rgba(59,159,216,0.35)]"
-                    : "mt-8 inline-flex items-center justify-center rounded-full border border-[var(--border-color)] px-6 py-3.5 text-sm uppercase tracking-widest text-[var(--foreground)] transition-all hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    ? "magnetic-btn group relative mt-8 inline-flex items-center justify-center overflow-hidden rounded-full bg-[var(--accent)] px-6 py-3.5 text-center text-sm font-medium uppercase tracking-widest text-white transition-all hover:shadow-[0_0_40px_rgba(59,159,216,0.35)]"
+                    : "mt-8 inline-flex items-center justify-center rounded-full border border-[var(--border-color)] px-6 py-3.5 text-center text-sm uppercase tracking-widest text-[var(--foreground)] transition-all hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 }
               >
                 <span className="relative z-10">{pricing.cta}</span>

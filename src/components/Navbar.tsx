@@ -16,6 +16,7 @@ export default function Navbar() {
   const navLinks = [
     { label: t.nav.work, href: "#work" },
     { label: t.nav.services, href: "#services" },
+    { label: t.nav.ai, href: "#ai" },
     { label: t.nav.about, href: "#about" },
     { label: t.nav.contact, href: "#contact" },
   ];
@@ -74,8 +75,9 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop nav */}
-          <div className="hidden items-center gap-10 md:flex">
+          {/* Desktop nav — from lg up: five links plus language switch and
+              CTA do not fit beside the logo below 1024px */}
+          <div className="hidden items-center gap-6 lg:flex xl:gap-10">
             {navLinks.map((link) => (
               <button
                 key={link.href}
@@ -112,7 +114,7 @@ export default function Navbar() {
           {/* Mobile menu button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="relative z-[101] flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+            className="relative z-[101] flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
             aria-label="Toggle menu"
           >
             <motion.span
@@ -139,9 +141,12 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-[99] flex flex-col items-center justify-center bg-[var(--background)]"
+            data-lenis-prevent
+            className="fixed inset-0 z-[99] flex flex-col items-center overflow-y-auto bg-[var(--background)]"
           >
-            <div className="flex flex-col items-center gap-8">
+            {/* my-auto centres the menu when it fits and lets it scroll when
+                it does not (landscape phones) */}
+            <div className="my-auto flex flex-col items-center gap-8 pt-24 pb-10">
               {navLinks.map((link, i) => (
                 <motion.button
                   key={link.href}
