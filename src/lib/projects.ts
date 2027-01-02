@@ -20,6 +20,13 @@ export interface ProjectSection {
   style?: "list" | "chips";
 }
 
+/** A further link on the detail page, below the main button. */
+export interface ProjectLink {
+  label: string;
+  labelDe?: string;
+  url: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -42,15 +49,20 @@ export interface Project {
   tagsDe?: string[];
   year: string;
   url?: string;
+  /** Text of the main button on the detail page (default: "Visit Live Project"). */
+  urlLabel?: string;
+  urlLabelDe?: string;
+  /** Further links, shown below the main button. */
+  links?: ProjectLink[];
   status?: "private";
   /** Industry segment — used to surface automotive/PDR work on the /auto landing page. */
   industry?: "automotive";
-  category: "web" | "app";
+  category: "web" | "app" | "music";
   featured: boolean;
 }
 
-// Short, human-friendly label for the project type — drives the Website/App
-// badge on project cards. Same word reads fine in EN and DE for most, so we
+// Short, human-friendly label for the project type — drives the
+// Website/App/Music badge on project cards. Same word reads fine in EN and DE for most, so we
 // keep a per-locale map for the one that differs.
 export const CATEGORY_LABELS: Record<
   Project["category"],
@@ -58,10 +70,80 @@ export const CATEGORY_LABELS: Record<
 > = {
   web: { en: "Website", de: "Website" },
   app: { en: "App", de: "App" },
+  music: { en: "Music", de: "Musik" },
 };
 
 export const projects: Project[] = [
   // === Featured (in display order) ===
+  {
+    // Sources: the owner's brief of 2 January 2027 (aims of the project,
+    // artist name, platforms), the video's own YouTube description ("We
+    // created the lyrics, provided some photographs") and its length and
+    // date there. The song is on his Suno profile. The tool that made the
+    // video is not named because he did not say which one it was. The
+    // children's names from the lyrics are left out on purpose.
+    slug: "middle-seat-wars",
+    title: "Middle Seat Wars",
+    subtitle: "Song & Music Video Made with AI",
+    subtitleDe: "Song und Musikvideo, mit KI produziert",
+    description:
+      "A song and music video made with AI, about a real family situation: the recurring argument over who sits where in the family car. We wrote the lyrics ourselves and supplied a few photographs; Suno generated the music and the vocals, and AI created the images for the video from our photographs. The project tests how far today's AI tools go in producing music and video, and whether songs released this way can earn a passive income. The song is released under the artist name Divio. Divio's songs go through a music distributor to Spotify, Amazon Music, YouTube Music and many other platforms.",
+    descriptionDe:
+      "Ein Song mit Musikvideo, produziert mit KI, über eine echte Familiensituation: den immer wiederkehrenden Streit darum, wer im Familienauto wo sitzen darf. Den Text haben wir selbst geschrieben und einige Fotos beigesteuert; Musik und Gesang hat Suno erzeugt, die Bilder für das Video sind mit KI aus unseren Fotos entstanden. Das Projekt testet, wie weit heutige KI-Werkzeuge bei der Produktion von Musik und Video kommen, und ob sich mit so veröffentlichten Songs ein passives Einkommen erzielen lässt. Veröffentlicht ist der Song unter dem Künstlernamen Divio. Die Songs von Divio gehen über einen Musikvertrieb an Spotify, Amazon Music, YouTube Music und viele weitere Plattformen.",
+    features: [
+      "Lyrics written by us, based on a real family situation",
+      "Music and vocals generated with Suno",
+      "Video images created with AI from our own photographs",
+      "Music video of 3:32 minutes, published on YouTube",
+      "Released under the artist name Divio",
+      "Divio's songs are on Spotify, Amazon Music, YouTube Music and more",
+    ],
+    featuresDe: [
+      "Songtext von uns, nach einer echten Familiensituation",
+      "Musik und Gesang mit Suno erzeugt",
+      "Videobilder mit KI aus eigenen Fotos erstellt",
+      "Musikvideo von 3:32 Minuten, auf YouTube veröffentlicht",
+      "Veröffentlicht unter dem Künstlernamen Divio",
+      "Songs von Divio auf Spotify, Amazon Music, YouTube Music und weiteren Plattformen",
+    ],
+    sections: [
+      {
+        title: "What the project tests",
+        titleDe: "Was das Projekt testet",
+        items: [
+          "How far AI goes in producing a complete song: melody, arrangement and vocals",
+          "How well AI turns lyrics and photographs into a matching video",
+          "Whether songs released through a music distributor can earn a passive income",
+        ],
+        itemsDe: [
+          "Wie weit KI bei einem kompletten Song kommt: Melodie, Arrangement und Gesang",
+          "Wie gut KI aus Songtext und Fotos ein passendes Video macht",
+          "Ob Songs, die über einen Musikvertrieb erscheinen, ein passives Einkommen bringen können",
+        ],
+      },
+    ],
+    image: "/images/middle-seat-wars.jpg",
+    tags: ["AI", "Music", "Video"],
+    tagsDe: ["KI", "Musik", "Video"],
+    year: "2027",
+    url: "https://www.youtube.com/watch?v=IBEvX3cPQPk",
+    urlLabel: "Watch on YouTube",
+    urlLabelDe: "Auf YouTube ansehen",
+    links: [
+      {
+        label: "Divio on Spotify",
+        labelDe: "Divio auf Spotify",
+        url: "https://open.spotify.com/artist/6npw8h3ZdDTjuw3vzKmcIk",
+      },
+      {
+        label: "Divio on Suno",
+        labelDe: "Divio auf Suno",
+        url: "https://suno.com/@divio",
+      },
+    ],
+    category: "music",
+    featured: true,
+  },
   {
     slug: "keto-coach",
     title: "Keto Coach",
@@ -461,6 +543,7 @@ export const projects: Project[] = [
     category: "app",
     featured: true,
   },
+  // === Non-featured ===
   {
     slug: "weltmeister",
     title: "Weltmeister",
@@ -490,9 +573,8 @@ export const projects: Project[] = [
     year: "2026",
     url: "https://welt.sappy.ch",
     category: "app",
-    featured: true,
+    featured: false,
   },
-  // === Non-featured ===
   {
     slug: "pdrkalk",
     title: "PDR Kalk",

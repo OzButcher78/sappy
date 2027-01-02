@@ -196,6 +196,7 @@ export interface Translations {
       all: string;
       web: string;
       app: string;
+      music: string;
     };
   };
 
@@ -208,6 +209,8 @@ export interface Translations {
     category: string;
     status: string;
     live: string;
+    /** Status of a published song or video, where "Live" would mislead. */
+    online: string;
     private: string;
     privateNote: string;
     visitLive: string;

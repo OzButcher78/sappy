@@ -6,6 +6,7 @@ type Category = Project["category"];
 const STYLES: Record<Category, string> = {
   web: "border-[var(--accent-light)]/60 bg-[var(--accent)] text-white shadow-sm shadow-black/30",
   app: "border-violet-300/60 bg-violet-500 text-white shadow-sm shadow-black/30",
+  music: "border-rose-300/60 bg-rose-600 text-white shadow-sm shadow-black/30",
 };
 
 function CategoryIcon({ category }: { category: Category }) {
@@ -24,6 +25,21 @@ function CategoryIcon({ category }: { category: Category }) {
       </svg>
     );
   }
+  if (category === "music") {
+    return (
+      <svg {...common}>
+        <path
+          d="M9 18V5l11-2v13"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="6.5" cy="18" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+        <circle cx="17.5" cy="16" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+      </svg>
+    );
+  }
   // web — globe
   return (
     <svg {...common}>
@@ -37,7 +53,7 @@ function CategoryIcon({ category }: { category: Category }) {
   );
 }
 
-/** Color-coded Website / App badge for project cards. */
+/** Color-coded Website / App / Music badge for project cards. */
 export default function CategoryBadge({
   category,
   locale = "en",

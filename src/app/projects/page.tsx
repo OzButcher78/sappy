@@ -11,7 +11,7 @@ import { I18nProvider, useI18n } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const categories = ["all", "web", "app"] as const;
+const categories = ["all", "web", "app", "music"] as const;
 
 export default function ProjectsPage() {
   return (
@@ -70,6 +70,7 @@ function ProjectsPageContent() {
     all: t.projectsPage.categories.all,
     web: t.projectsPage.categories.web,
     app: t.projectsPage.categories.app,
+    music: t.projectsPage.categories.music,
   };
 
   return (
@@ -173,7 +174,7 @@ function ProjectCard({ project }: { project: Project }) {
           {project.url ? (
             <span className="flex items-center gap-1.5 rounded-full border border-[var(--border-color)] bg-[var(--surface-elevated)] px-3 py-1 text-xs tracking-wider text-emerald-400">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Live
+              {project.category === "music" ? t.projectDetail.online : "Live"}
             </span>
           ) : project.status === "private" ? (
             <span className="flex items-center gap-1.5 rounded-full border border-[var(--border-color)] bg-[var(--surface-elevated)] px-3 py-1 text-xs tracking-wider text-amber-300">
@@ -227,7 +228,9 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="mt-6 flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm text-[var(--accent)] opacity-0 transition-all duration-300 group-hover:opacity-100">
             <span className="tracking-wider uppercase">
-              {project.url ? t.projectsPage.viewLive : t.projectsPage.viewDetails}
+              {project.url && project.category !== "music"
+                ? t.projectsPage.viewLive
+                : t.projectsPage.viewDetails}
             </span>
             <svg
               width="16"

@@ -365,7 +365,7 @@ const de: Translations = {
     noProjects: "Noch keine Projekte in dieser Kategorie.",
     viewLive: "Live ansehen",
     viewDetails: "Details ansehen",
-    categories: { all: "alle", web: "web", app: "app" },
+    categories: { all: "alle", web: "web", app: "app", music: "musik" },
   },
 
   projectDetail: {
@@ -377,6 +377,7 @@ const de: Translations = {
     category: "Kategorie",
     status: "Status",
     live: "Live",
+    online: "Online",
     private: "Privat",
     privateNote: "Diese App ist derzeit privat und nicht öffentlich zugänglich — auf Anfrage verfügbar.",
     visitLive: "Live-Projekt besuchen",

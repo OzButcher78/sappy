@@ -127,7 +127,7 @@ export default function FeaturedProjects() {
                   {project.url ? (
                     <span className="flex items-center gap-1.5 rounded-full border border-[var(--border-color)] bg-[var(--surface-elevated)] px-3 py-1 text-xs tracking-wider text-emerald-400">
                       <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      Live
+                      {project.category === "music" ? t.projectDetail.online : "Live"}
                     </span>
                   ) : project.status === "private" ? (
                     <span className="flex items-center gap-1.5 rounded-full border border-[var(--border-color)] bg-[var(--surface-elevated)] px-3 py-1 text-xs tracking-wider text-amber-300">
@@ -177,7 +177,9 @@ export default function FeaturedProjects() {
                 {/* Arrow */}
                 <div className="mt-6 hidden items-center gap-2 text-sm text-[var(--accent)] opacity-0 transition-all duration-300 group-hover:opacity-100 sm:flex">
                   <span className="tracking-wider uppercase">
-                    {project.url ? t.featuredProjects.viewLive : t.featuredProjects.viewProject}
+                    {project.url && project.category !== "music"
+                      ? t.featuredProjects.viewLive
+                      : t.featuredProjects.viewProject}
                   </span>
                   <svg
                     width="16"

@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import Link from "next/link";
-import { getProjectBySlug, projects } from "@/lib/projects";
+import { CATEGORY_LABELS, getProjectBySlug, projects } from "@/lib/projects";
 import ImageSlider from "@/components/ImageSlider";
 import { I18nProvider, useI18n } from "@/lib/i18n";
 
@@ -281,7 +281,9 @@ function ProjectPageContent() {
               {t.projectDetail.category}
             </span>
             <p className="mt-1 capitalize text-[var(--foreground)]">
-              {project.category}
+              {project.category === "music"
+                ? CATEGORY_LABELS.music[locale]
+                : project.category}
             </p>
           </div>
           {(project.url || project.status === "private") && (
@@ -298,7 +300,9 @@ function ProjectPageContent() {
                 ) : (
                   <>
                     <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                    {t.projectDetail.live}
+                    {project.category === "music"
+                      ? t.projectDetail.online
+                      : t.projectDetail.live}
                   </>
                 )}
               </p>
@@ -379,7 +383,7 @@ function ProjectPageContent() {
 
         {/* Visit Live Site CTA */}
         {project.url && (
-          <div className="project-cta mt-16 flex justify-center opacity-0">
+          <div className="project-cta mt-16 flex flex-col items-center gap-6 opacity-0">
             <a
               href={project.url}
               target="_blank"
@@ -395,7 +399,11 @@ function ProjectPageContent() {
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
               </span>
 
-              <span className="relative">{t.projectDetail.visitLive}</span>
+              <span className="relative">
+                {(locale === "de" && project.urlLabelDe
+                  ? project.urlLabelDe
+                  : project.urlLabel) ?? t.projectDetail.visitLive}
+              </span>
 
               {/* External link icon */}
               <svg
@@ -414,6 +422,40 @@ function ProjectPageContent() {
                 />
               </svg>
             </a>
+
+            {/* Further links, e.g. the artist's pages on other platforms */}
+            {project.links && project.links.length > 0 && (
+              <ul role="list" className="flex flex-wrap justify-center gap-3">
+                {project.links.map((link) => (
+                  <li key={link.url}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/link inline-flex items-center gap-2 rounded-full border border-[var(--border-color)] px-5 py-2.5 text-sm text-[var(--foreground)]/80 transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    >
+                      {locale === "de" && link.labelDe ? link.labelDe : link.label}
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 18 18"
+                        fill="none"
+                        aria-hidden="true"
+                        className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                      >
+                        <path
+                          d="M7 3h8v8M15 3L7 11"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         )}
 
